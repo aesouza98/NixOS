@@ -46,6 +46,7 @@
     helix
     herdr
     jq
+    lazygit
     nh
     pfetch
     podman-compose
