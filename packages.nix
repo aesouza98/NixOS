@@ -48,6 +48,7 @@
     jq
     lazygit
     nh
+    opencode
     pfetch
     podman-compose
     ripgrep
