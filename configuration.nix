@@ -164,25 +164,14 @@
   # ssh
   services.openssh.enable = true;
 
-  # remote desktop
-  services.sunshine = {
-    enable = true;
-    autoStart = true;
-    capSysAdmin = true;
-    openFirewall = true;
-    settings = {
-      capture = "kms";
-      csrf_allowed_origins = "https://nyx.local:47990,https://192.168.100.9:47990";
-    };
-  };
-
   # mdns
   services.avahi = {
     enable = true;
     nssmdns4 = true;
-    publish = {
-      enable = true;
-      userServices = true;
+    settings.publish = {
+      disable-publishing = false;
+      disable-user-service-publishing = false;
+      publish-addresses = true;
     };
   };
 
@@ -192,6 +181,12 @@
     defaultNetwork.settings.dns_enabled = true;
   };
 
+  # ollama
+  services.ollama = {
+    enable = true;
+    package = pkgs.ollama-cuda;
+  };
+
   # firewall
   networking.firewall.enable = false;
 
@@ -199,6 +194,12 @@
   nix.settings.experimental-features = [
     "nix-command"
     "flakes"
+  ];
+
+  # cuda cache
+  nix.settings.substituters = [ "https://cache.nixos-cuda.org" ];
+  nix.settings.trusted-public-keys = [
+    "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
   ];
 
   # version
